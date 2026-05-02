@@ -1,0 +1,127 @@
+{
+  "name": "voicectrl",
+  "version": "1.1.0",
+  "description": "Contrôle ton PC à la voix via une interface web ou une app Electron (Windows). IA Mistral + Whisper local + Piper TTS local.",
+  "main": "electron/main.js",
+  "type": "commonjs",
+  "homepage": "https://github.com/siwaxxx/voicectrl",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/siwaxxx/voicectrl.git"
+  },
+  "bugs": {
+    "url": "https://github.com/siwaxxx/voicectrl/issues"
+  },
+  "author": {
+    "name": "VoiceCTRL contributors",
+    "email": "contact@voicectrl.app"
+  },
+  "license": "MIT",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "electron": "electron .",
+    "electron:dev": "electron . --enable-logging",
+    "assets": "node build/scripts/make-assets.js",
+    "prebuild": "npm run assets",
+    "build": "npm run assets && electron-builder --win --publish never",
+    "dist": "electron-builder --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "release": "npm run assets && electron-builder --win --publish always",
+    "release:draft": "npm run assets && electron-builder --win --publish onTagOrDraft"
+  },
+  "keywords": [
+    "voice",
+    "control",
+    "windows",
+    "speech",
+    "automation",
+    "ai",
+    "electron",
+    "whisper",
+    "piper"
+  ],
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "electron-updater": "^6.3.9",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "electron": "^41.4.0",
+    "electron-builder": "^26.8.1",
+    "jimp": "^0.22.12",
+    "png-to-ico": "^2.1.8"
+  },
+  "build": {
+    "appId": "com.voicectrl.app",
+    "productName": "VoiceCTRL",
+    "copyright": "Copyright © 2026 VoiceCTRL contributors",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "package.json",
+      "server.js",
+      "electron/**/*",
+      "public/**/*",
+      "src/**/*",
+      "data/**/*",
+      ".env.example",
+      "LICENSE"
+    ],
+    "asar": true,
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "siwaxxx",
+        "repo": "voicectrl",
+        "releaseType": "release"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "${productName}-Setup-${version}.${ext}",
+      "fileAssociations": [],
+      "verifyUpdateCodeSignature": false,
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "VoiceCTRL",
+      "menuCategory": "VoiceCTRL",
+      "uninstallDisplayName": "VoiceCTRL — assistant vocal",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "differentialPackage": true,
+      "displayLanguageSelector": true,
+      "multiLanguageInstaller": true,
+      "installerLanguages": [
+        "fr_FR",
+        "en_US"
+      ],
+      "warningsAsErrors": false,
+      "license": "build/license_fr.txt",
+      "include": "build/installer.nsh",
+      "installerIcon": "build/installerIcon.ico",
+      "uninstallerIcon": "build/uninstallerIcon.ico",
+      "installerHeader": "build/installerHeader.bmp",
+      "installerSidebar": "build/installerSidebar.bmp",
+      "uninstallerSidebar": "build/uninstallerSidebar.bmp",
+      "installerHeaderIcon": "build/installerIcon.ico"
+    }
+  }
+}

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>VoiceCTRL — Contrôle ton PC à la voix</title>
+<meta name="description" content="VoiceCTRL : un assistant vocal local pour Windows. Ouvre des applis, tape du texte, contrôle le son… juste en parlant." />
+<meta property="og:title" content="VoiceCTRL — Contrôle ton PC à la voix" />
+<meta property="og:description" content="Un assistant vocal local pour Windows. 100% sur ta machine, mode IA optionnel." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#7C3AED" />
+<link rel="icon" type="image/png" href="icon.png" />
+<style>
+  :root {
+    --bg: #0b0b10;
+    --bg2: #15101f;
+    --card: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.08);
+    --text: #e8e6f2;
+    --muted: #a59fbe;
+    --violet: #7c3aed;
+    --pink: #ec4899;
+    --grad: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+    --grad-soft: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(236,72,153,0.2));
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background:
+      radial-gradient(900px 600px at 80% -10%, rgba(236,72,153,0.18), transparent 60%),
+      radial-gradient(700px 500px at -10% 30%, rgba(124,58,237,0.22), transparent 60%),
+      var(--bg);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 32px; max-width: 1200px; margin: 0 auto;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: .3px; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  .nav a.gh {
+    border: 1px solid var(--border);
+    padding: 8px 14px; border-radius: 999px;
+    text-decoration: none; font-size: 14px; color: var(--muted);
+    transition: .2s;
+  }
+  .nav a.gh:hover { background: var(--card); color: var(--text); }
+
+  .hero {
+    max-width: 1100px; margin: 60px auto 40px; padding: 0 32px;
+    text-align: center;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px;
+    background: var(--grad-soft);
+    border: 1px solid rgba(124,58,237,0.4);
+    font-size: 13px; color: #d6c8ff;
+    margin-bottom: 24px;
+  }
+  .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; }
+
+  h1 {
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 800; letter-spacing: -1.5px;
+    margin: 0 0 18px;
+    background: linear-gradient(180deg, #ffffff 0%, #cfc6e8 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  h1 .hl {
+    background: var(--grad);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sub {
+    max-width: 720px; margin: 0 auto 36px;
+    font-size: 19px; color: var(--muted);
+  }
+  .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 26px; border-radius: 14px;
+    font-weight: 600; text-decoration: none; font-size: 16px;
+    transition: transform .15s, box-shadow .2s, background .2s;
+    border: 1px solid transparent;
+  }
+  .btn-primary {
+    background: var(--grad); color: white;
+    box-shadow: 0 12px 32px rgba(124,58,237,0.45);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(236,72,153,0.55); }
+  .btn-ghost {
+    background: var(--card); border-color: var(--border); color: var(--text);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.08); }
+  .meta {
+    margin-top: 14px; font-size: 13px; color: var(--muted);
+  }
+  .meta code {
+    background: rgba(255,255,255,0.06); padding: 2px 8px; border-radius: 6px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px;
+  }
+
+  .preview {
+    max-width: 1000px; margin: 60px auto 80px; padding: 0 32px;
+  }
+  .preview-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px; padding: 32px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .demo {
+    display: flex; flex-direction: column; gap: 14px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 14px;
+  }
+  .you, .ai {
+    padding: 14px 18px; border-radius: 14px; max-width: 80%;
+  }
+  .you { background: rgba(124,58,237,0.18); align-self: flex-end; border: 1px solid rgba(124,58,237,0.35); }
+  .ai  { background: rgba(255,255,255,0.04); align-self: flex-start; border: 1px solid var(--border); color: #cfc6e8; }
+
+  .grid {
+    max-width: 1100px; margin: 40px auto 80px; padding: 0 32px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;
+  }
+  .feat {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 22px;
+  }
+  .feat h3 { margin: 0 0 8px; font-size: 17px; }
+  .feat p  { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .feat .ic {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--grad-soft); display: grid; place-items: center;
+    margin-bottom: 14px; font-size: 18px;
+  }
+
+  footer {
+    text-align: center; padding: 40px 20px 60px;
+    color: var(--muted); font-size: 13px;
+    border-top: 1px solid var(--border);
+  }
+  footer a { color: #cfc6e8; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="brand">
+    <img src="icon.png" alt="VoiceCTRL" />
+    <span>VoiceCTRL</span>
+  </div>
+  <a class="gh" id="ghLink" href="#" target="_blank" rel="noopener">★ GitHub</a>
+</nav>
+
+<section class="hero">
+  <span class="badge"><span class="dot"></span> 100% local par défaut · Mode IA optionnel</span>
+  <h1>Contrôle ton PC <span class="hl">à la voix</span></h1>
+  <p class="sub">
+    VoiceCTRL est un assistant vocal pour Windows qui ouvre tes applis, tape du texte, gère le son
+    et exécute tes commandes — juste en parlant. Pas de cloud obligatoire, pas d'abonnement.
+  </p>
+  <div class="cta">
+    <a id="dlBtn" class="btn btn-primary" href="#">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span id="dlLabel">Télécharger pour Windows</span>
+    </a>
+    <a id="srcBtn" class="btn btn-ghost" href="#" target="_blank" rel="noopener">Voir le code source</a>
+  </div>
+  <p class="meta">
+    Windows 10 / 11 · 64 bits · <span id="dlSize">~100 Mo</span> · <code id="dlVersion">v1.1.0</code>
+  </p>
+</section>
+
+<section class="preview">
+  <div class="preview-card">
+    <div class="demo">
+      <div class="you">🎙️ « Ordi, ouvre Chrome et cherche les chats »</div>
+      <div class="ai">→ J'ouvre Chrome puis je lance la recherche Google « les chats ». ✓</div>
+      <div class="you">🎙️ « Monte le son trois fois »</div>
+      <div class="ai">→ Volume + + + ✓</div>
+      <div class="you">🎙️ « Tape bonjour les amis »</div>
+      <div class="ai">→ Saisie clavier dans la fenêtre active ✓</div>
+    </div>
+  </div>
+</section>
+
+<section class="grid">
+  <div class="feat">
+    <div class="ic">🔒</div>
+    <h3>Privé par défaut</h3>
+    <p>Le moteur tourne en local sur ta machine. Aucun audio n'est envoyé en ligne sans ton accord explicite.</p>
+  </div>
+  <div class="feat">
+    <div class="ic">⚡</div>
+    <h3>Léger & rapide</h3>
+    <p>Reconnaissance instantanée via le navigateur, exécution native Windows. Aucun délai cloud.</p>
+  </div>
+  <div class="feat">
+    <div class="ic">🤖</div>
+    <h3>Mode IA optionnel</h3>
+    <p>Active Google Gemini ou OpenAI pour comprendre n'importe quelle phrase, même non programmée.</p>
+  </div>
+  <div class="feat">
+    <div class="ic">🛠️</div>
+    <h3>Commandes custom</h3>
+    <p>Ajoute tes propres phrases et actions JSON. Ouvre un projet, lance un script, tout est possible.</p>
+  </div>
+  <div class="feat">
+    <div class="ic">🎯</div>
+    <h3>Mot d'activation</h3>
+    <p>Mains libres : dis « ordi » (ou ton mot à toi) pour réveiller l'assistant.</p>
+  </div>
+  <div class="feat">
+    <div class="ic">🔄</div>
+    <h3>Mises à jour auto</h3>
+    <p>Une nouvelle version sort ? Elle s'installe en arrière-plan, sans rien à faire.</p>
+  </div>
+</section>
+
+<footer>
+  Open source · Licence MIT · <a id="ghLink2" href="#" target="_blank" rel="noopener">GitHub</a>
+  · <a href="#" id="issuesLink" target="_blank" rel="noopener">Signaler un bug</a>
+</footer>
+
+<script>
+// ----------------------------------------------------------------------------
+// La page récupère dynamiquement la dernière release sur GitHub et met à jour
+// le bouton de téléchargement. Si l'API GitHub échoue, on retombe sur des
+// liens statiques (édite REPO ci-dessous avec ton "owner/repo").
+// ----------------------------------------------------------------------------
+const REPO = "siwaxxx/voicectrl";
+
+const dlBtn = document.getElementById("dlBtn");
+const dlLabel = document.getElementById("dlLabel");
+const dlSize = document.getElementById("dlSize");
+const dlVer = document.getElementById("dlVersion");
+const srcBtn = document.getElementById("srcBtn");
+const ghLink = document.getElementById("ghLink");
+const ghLink2 = document.getElementById("ghLink2");
+const issuesLink = document.getElementById("issuesLink");
+
+const repoUrl = `https://github.com/${REPO}`;
+srcBtn.href = repoUrl;
+ghLink.href = repoUrl;
+ghLink2.href = repoUrl;
+issuesLink.href = `${repoUrl}/issues/new`;
+dlBtn.href = `${repoUrl}/releases/latest`;
+
+(async () => {
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
+      headers: { Accept: "application/vnd.github+json" }
+    });
+    if (!r.ok) throw new Error("api " + r.status);
+    const data = await r.json();
+    const exe = (data.assets || []).find(a => /Setup.*\.exe$/i.test(a.name));
+    if (exe) {
+      dlBtn.href = exe.browser_download_url;
+      dlLabel.textContent = `Télécharger pour Windows (${data.tag_name})`;
+      dlVer.textContent = data.tag_name;
+      dlSize.textContent = "~" + Math.round(exe.size / (1024 * 1024)) + " Mo";
+    }
+  } catch (e) {
+    // pas grave — fallback sur /releases/latest
+  }
+})();
+</script>
+</body>
+</html>

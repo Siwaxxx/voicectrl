@@ -1,0 +1,37 @@
+VoiceCTRL — Contrat de licence utilisateur final
+Version 1.0 — Copyright © 2026
+
+Licence MIT.
+
+L'autorisation est accordée, à titre gratuit, à toute personne obtenant une
+copie de ce logiciel et des fichiers associés (le « Logiciel »), de l'utiliser
+sans restriction, y compris, sans limitation, les droits d'utiliser, de copier,
+de modifier, de fusionner, de publier, de distribuer, de sous-licencier
+et / ou de vendre des copies du Logiciel, et d'autoriser les personnes auxquelles
+le Logiciel est fourni à le faire, sous réserve des conditions suivantes :
+
+L'avis de copyright ci-dessus et le présent avis d'autorisation doivent être
+inclus dans toutes les copies ou parties substantielles du Logiciel.
+
+LE LOGICIEL EST FOURNI « EN L'ÉTAT », SANS GARANTIE D'AUCUNE SORTE, EXPRESSE
+OU IMPLICITE, Y COMPRIS, MAIS SANS S'Y LIMITER, LES GARANTIES DE QUALITÉ
+MARCHANDE, D'ADÉQUATION À UN USAGE PARTICULIER ET D'ABSENCE DE CONTREFAÇON.
+EN AUCUN CAS LES AUTEURS OU LES TITULAIRES DU COPYRIGHT NE SAURAIENT ÊTRE
+TENUS RESPONSABLES DE TOUTE RÉCLAMATION, DOMMAGE OU AUTRE RESPONSABILITÉ,
+DANS LE CADRE D'UNE ACTION CONTRACTUELLE, DÉLICTUELLE OU AUTRE, DÉCOULANT
+DE, RÉSULTANT DE OU EN RAPPORT AVEC LE LOGICIEL OU SON UTILISATION.
+
+----------------------------------------------------------------------------
+Confidentialité
+----------------------------------------------------------------------------
+
+VoiceCTRL fonctionne entièrement sur votre machine. Aucune donnée vocale n'est
+envoyée à un serveur distant, sauf si vous activez explicitement le mode IA
+(Google Gemini ou OpenAI). Dans ce cas, le transcript textuel est envoyé au
+fournisseur d'IA configuré, sous votre seule responsabilité.
+
+L'application exécute des actions Windows (clavier, souris, applications) avec
+les droits de votre session. Soyez prudent avec les commandes de type "shell"
+que vous ajoutez vous-même.
+
+En installant ce logiciel, vous acceptez les conditions ci-dessus.

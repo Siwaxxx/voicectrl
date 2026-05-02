@@ -1,0 +1,11 @@
+{
+  "wakeWord": "Ordi",
+  "wakeWordEnabled": true,
+  "wakeVadThreshold": 0.08,
+  "discordKeys": {
+    "disconnect": "ctrl+alt+d",
+    "share": "ctrl+alt+s",
+    "video": "ctrl+alt+q",
+    "pushToTalk": ""
+  }
+}

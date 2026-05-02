@@ -1,0 +1,222 @@
+[
+  {
+    "id": "open-app",
+    "name": "Ouvrir une application",
+    "triggers": [
+      "ouvre {target}",
+      "ouvrir {target}",
+      "lance {target}",
+      "lancer {target}",
+      "demarre {target}",
+      "demarrer {target}",
+      "demare {target}",
+      "open {target}",
+      "start {target}",
+      "launch {target}"
+    ],
+    "aliases": {
+      "target": {
+        "chrome": "chrome",
+        "google chrome": "chrome",
+        "navigateur": "chrome",
+        "le navigateur": "chrome",
+        "firefox": "firefox",
+        "edge": "msedge",
+        "microsoft edge": "msedge",
+        "explorateur": "explorer",
+        "l explorateur": "explorer",
+        "explorer": "explorer",
+        "le bloc note": "notepad",
+        "bloc note": "notepad",
+        "bloc-notes": "notepad",
+        "calculatrice": "calc",
+        "la calculatrice": "calc",
+        "calculette": "calc",
+        "la calculette": "calc",
+        "paint": "mspaint",
+        "terminal": "wt",
+        "le terminal": "wt",
+        "powershell": "powershell",
+        "vs code": "code",
+        "visual studio code": "code",
+        "code": "code",
+        "discord": "discord",
+        "spotify": "spotify",
+        "steam": "steam",
+        "youtube": "https://www.youtube.com",
+        "google": "https://www.google.com",
+        "twitch": "https://www.twitch.tv",
+        "github": "https://github.com",
+        "chatgpt": "https://chat.openai.com"
+      }
+    },
+    "action": { "type": "app", "target": "{target}" }
+  },
+  {
+    "id": "type-text",
+    "name": "Taper du texte",
+    "triggers": [
+      "tape {text}",
+      "taper {text}",
+      "ecris {text}",
+      "ecrire {text}",
+      "type {text}",
+      "saisis {text}"
+    ],
+    "action": { "type": "type", "text": "{text}" }
+  },
+  {
+    "id": "press-keys",
+    "name": "Combinaison clavier",
+    "triggers": [
+      "appuie sur {combo}",
+      "appuyer sur {combo}",
+      "presse {combo}",
+      "press {combo}",
+      "raccourci {combo}"
+    ],
+    "action": { "type": "combo", "combo": "{combo}" }
+  },
+  {
+    "id": "enter",
+    "name": "Entrée",
+    "triggers": ["entree", "entrer", "valide", "valider", "enter"],
+    "action": { "type": "keys", "keys": "{ENTER}" }
+  },
+  {
+    "id": "tab",
+    "name": "Tabulation",
+    "triggers": ["tabulation", "tab"],
+    "action": { "type": "keys", "keys": "{TAB}" }
+  },
+  {
+    "id": "escape",
+    "name": "Échap",
+    "triggers": ["echap", "echappe", "escape", "annule", "annuler"],
+    "action": { "type": "keys", "keys": "{ESC}" }
+  },
+  {
+    "id": "copy",
+    "name": "Copier",
+    "triggers": ["copie", "copier", "copy"],
+    "action": { "type": "keys", "keys": "^c" }
+  },
+  {
+    "id": "paste",
+    "name": "Coller",
+    "triggers": ["colle", "coller", "paste"],
+    "action": { "type": "keys", "keys": "^v" }
+  },
+  {
+    "id": "cut",
+    "name": "Couper",
+    "triggers": ["coupe", "couper", "cut"],
+    "action": { "type": "keys", "keys": "^x" }
+  },
+  {
+    "id": "undo",
+    "name": "Annuler",
+    "triggers": ["annule", "retour arriere", "undo"],
+    "action": { "type": "keys", "keys": "^z" }
+  },
+  {
+    "id": "select-all",
+    "name": "Tout sélectionner",
+    "triggers": ["tout selectionner", "selectionne tout", "select all"],
+    "action": { "type": "keys", "keys": "^a" }
+  },
+  {
+    "id": "save",
+    "name": "Enregistrer",
+    "triggers": ["sauvegarde", "sauvegarder", "enregistre", "enregistrer", "save"],
+    "action": { "type": "keys", "keys": "^s" }
+  },
+  {
+    "id": "close-window",
+    "name": "Fermer la fenêtre",
+    "triggers": ["ferme la fenetre", "ferme cette fenetre", "ferme l onglet", "ferme l onglet actif", "close window"],
+    "action": { "type": "combo", "combo": "alt+F4" }
+  },
+  {
+    "id": "show-desktop",
+    "name": "Afficher le bureau",
+    "triggers": ["affiche le bureau", "montre le bureau", "bureau", "show desktop"],
+    "action": { "type": "combo", "combo": "win+d" }
+  },
+  {
+    "id": "explorer",
+    "name": "Ouvrir l'explorateur",
+    "triggers": ["ouvre l explorateur", "ouvre les fichiers", "open files", "explorer"],
+    "action": { "type": "combo", "combo": "win+e" }
+  },
+  {
+    "id": "screenshot",
+    "name": "Capture d'écran",
+    "triggers": ["screenshot", "capture d ecran", "capture decran", "fais une capture", "prend une capture"],
+    "action": { "type": "screenshot" }
+  },
+  {
+    "id": "lock",
+    "name": "Verrouiller le PC",
+    "triggers": ["verrouille", "verrouille le pc", "verrouille mon pc", "lock"],
+    "action": { "type": "lock" }
+  },
+  {
+    "id": "volume-up",
+    "name": "Volume +",
+    "triggers": ["monte le son", "monte le volume", "augmente le volume", "plus fort", "volume up"],
+    "action": { "type": "volumeUp", "times": 4 }
+  },
+  {
+    "id": "volume-down",
+    "name": "Volume -",
+    "triggers": ["baisse le son", "baisse le volume", "diminue le volume", "moins fort", "volume down"],
+    "action": { "type": "volumeDown", "times": 4 }
+  },
+  {
+    "id": "mute",
+    "name": "Couper le son",
+    "triggers": ["coupe le son", "muet", "mute", "silence"],
+    "action": { "type": "mute" }
+  },
+  {
+    "id": "play-pause",
+    "name": "Play / Pause",
+    "triggers": ["pause", "lecture", "joue", "play", "reprend", "stop la musique", "mets en pause"],
+    "action": { "type": "playPause" }
+  },
+  {
+    "id": "next-track",
+    "name": "Piste suivante",
+    "triggers": ["chanson suivante", "musique suivante", "piste suivante", "next", "suivant"],
+    "action": { "type": "next" }
+  },
+  {
+    "id": "prev-track",
+    "name": "Piste précédente",
+    "triggers": ["chanson precedente", "musique precedente", "piste precedente", "previous", "precedent"],
+    "action": { "type": "prev" }
+  },
+  {
+    "id": "search-google",
+    "name": "Rechercher sur Google",
+    "triggers": [
+      "recherche {query} sur google",
+      "cherche {query} sur google",
+      "google {query}",
+      "search {query} on google"
+    ],
+    "action": { "type": "url", "target": "https://www.google.com/search?q={query}" }
+  },
+  {
+    "id": "search-youtube",
+    "name": "Rechercher sur YouTube",
+    "triggers": [
+      "recherche {query} sur youtube",
+      "cherche {query} sur youtube",
+      "youtube {query}",
+      "lance {query} sur youtube"
+    ],
+    "action": { "type": "url", "target": "https://www.youtube.com/results?search_query={query}" }
+  }
+]

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VoiceCTRL overlay</title>
+  <link rel="stylesheet" href="/overlay.css" />
+</head>
+<body class="overlay-body">
+  <div id="dragHandle" class="overlay-drag"></div>
+  <button id="overlayClose" class="overlay-close" type="button" title="Fermer (Échap)">×</button>
+  <button id="overlayOpen" class="overlay-open" type="button" title="Ouvrir l'app complète">⌂</button>
+
+  <div class="overlay-card">
+    <button id="micBtn" class="overlay-mic" aria-label="Activer le micro">
+      <span class="mic-ring"></span>
+      <span class="mic-glow"></span>
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+        <line x1="12" y1="19" x2="12" y2="22"></line>
+      </svg>
+    </button>
+    <p id="micHint" class="overlay-hint">Clique pour parler</p>
+    <div id="transcriptBox" class="overlay-transcript"></div>
+    <div id="errorBox" class="overlay-error" hidden>
+      <span id="errorText"></span>
+    </div>
+  </div>
+
+  <script src="/overlay.js"></script>
+</body>
+</html>

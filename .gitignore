@@ -1,0 +1,18 @@
+node_modules/
+.env
+data/commands.json
+*.log
+
+# Build output
+dist/
+build/icon.png
+build/icon.ico
+build/installerIcon.ico
+build/uninstallerIcon.ico
+build/installerHeader.bmp
+build/installerSidebar.bmp
+build/uninstallerSidebar.bmp
+
+# Binaires Whisper / Piper — trop volumineux pour Git (>100 Mo, refusés par GitHub)
+# Ils sont distribués séparément (voir SHARE.md → "Pack modèles")
+bin/

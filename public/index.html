@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VoiceCTRL — Contrôle vocal du PC</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- Splash de scan des apps au démarrage -->
+    <div id="appScanSplash" class="splash" hidden>
+      <div class="splash-card">
+        <div class="splash-logo">VOICE<span class="accent">CTRL</span></div>
+        <div class="splash-title">Préparation du contrôle vocal</div>
+        <div class="splash-step" id="splashStep">Recherche des applications installées sur ton PC…</div>
+        <div class="splash-bar"><div id="splashBarFill" class="splash-bar-fill"></div></div>
+        <div class="splash-meta" id="splashMeta">0 application trouvée</div>
+      </div>
+    </div>
+
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-name">VOICE</span><span class="brand-name accent">CTRL</span>
+        </div>
+        <div class="status-cluster">
+          <button id="settingsBtn" class="icon-btn" aria-label="Paramètres" title="Paramètres">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+          <span id="serverStatus" class="status-pill">
+            <span class="dot"></span>
+            <span class="label">Serveur connecté</span>
+          </span>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="stage">
+          <button id="micBtn" class="mic" aria-label="Activer le micro">
+            <span class="mic-ring"></span>
+            <span class="mic-glow"></span>
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="22"></line>
+            </svg>
+          </button>
+
+          <p id="micHint" class="mic-hint">Clique pour parler</p>
+
+          <div class="transcript-wrap">
+            <span class="transcript-label">Commande vocale</span>
+            <div id="transcriptBox" class="transcript-box" aria-live="polite"></div>
+          </div>
+
+          <div id="errorBox" class="error-box" hidden>
+            <span class="error-icon">⨯</span>
+            <span id="errorText" class="error-text"></span>
+          </div>
+
+          <button
+            id="handsFreeBtn"
+            class="hands-free-btn"
+            type="button"
+            aria-pressed="false"
+            title="Active le micro mains-libres pour une commande. Le micro se coupe automatiquement après l'exécution."
+          >
+            <span class="hf-dot"></span>
+            <span class="hf-label">Activer la voix</span>
+            <span class="hf-state">éteint</span>
+          </button>
+
+          <div class="kbd-hint">
+            Appuie sur <kbd>Espace</kbd> pour parler · <kbd>Échap</kbd> pour annuler
+          </div>
+          <div id="clapStatus" class="clap-status"></div>
+          <div id="wakeHint" class="clap-status"></div>
+        </section>
+
+        <aside class="history">
+          <div class="history-head">
+            <span>Historique</span>
+            <button id="clearHistoryBtn" class="ghost-mini">Effacer</button>
+          </div>
+          <ul id="historyList" class="history-list">
+            <li class="history-empty">Aucune commande encore…</li>
+          </ul>
+          <div class="memory-bar">
+            <span id="memoryStatus" class="muted-line">Mémoire: 0 tour</span>
+            <button id="resetMemoryBtn" class="ghost-mini" title="Oublie le contexte de conversation">Oublier</button>
+          </div>
+        </aside>
+      </main>
+
+      <section class="examples">
+        <span class="examples-label">Commandes, questions & multi-tâches</span>
+        <div class="chips">
+          <button class="chip" data-cmd="Ouvre Chrome">Ouvre Chrome</button>
+          <button class="chip" data-cmd="Monte le volume">Monte le son</button>
+          <button class="chip" data-cmd="Capture d'écran">Capture</button>
+          <button class="chip" data-cmd="Cherche un stylo sur Amazon">Stylo Amazon</button>
+          <button class="chip" data-cmd="Ouvre YouTube et cherche une recette de tarte">YT + recette</button>
+          <button class="chip" data-cmd="Ouvre le bloc-notes et tape ma liste de courses">Notepad + liste</button>
+          <button class="chip" data-cmd="Raconte-moi une blague">Une blague</button>
+          <button class="chip" data-cmd="Explique-moi la relativité générale">Relativité</button>
+          <button class="chip" data-cmd="Coupe mon micro Discord">Discord mute</button>
+          <button class="chip" data-cmd="Déconnecte-moi du salon vocal Discord">Discord quitter voc</button>
+          <button class="chip" data-cmd="Partage mon écran sur Discord">Discord partage écran</button>
+          <button class="chip" data-cmd="Envoie un message à Paul sur Discord pour dire salut">Discord DM</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Modale paramètres -->
+    <div id="settingsModal" class="modal" aria-hidden="true">
+      <div class="modal-overlay" data-close></div>
+      <div class="modal-card">
+        <header class="modal-head">
+          <h2>Paramètres</h2>
+          <button type="button" class="ghost-mini" data-close>Fermer</button>
+        </header>
+
+        <div class="modal-body">
+        <section class="setting-section">
+          <h3>Reconnaissance vocale</h3>
+          <label class="row">
+            <span>Méthode</span>
+            <select id="recoMode">
+              <option value="audio">Audio Gemini (recommandé, plus fiable)</option>
+              <option value="webspeech">Web Speech API (rapide, peut bloquer en "network")</option>
+            </select>
+          </label>
+          <label class="row">
+            <span>Langue</span>
+            <select id="langSel">
+              <option value="fr-FR">Français</option>
+              <option value="en-US">English</option>
+              <option value="es-ES">Español</option>
+              <option value="de-DE">Deutsch</option>
+            </select>
+          </label>
+          <label class="row checkbox">
+            <input type="checkbox" id="vadCk" checked />
+            <span>Auto-stop quand je me tais (1.5 s de silence)</span>
+          </label>
+          <input type="checkbox" id="continuousCk" hidden />
+        </section>
+
+        <section class="setting-section">
+          <h3>Activation mains-libres (mot-clé)</h3>
+          <p class="hint-line">
+            Quand l'app tourne en arrière-plan, tu peux l'activer en disant un
+            mot-clé suivi de ta commande. Ex : « <b>Ordi, ouvre Chrome</b> ».
+            L'overlay s'affiche et la commande s'exécute automatiquement.
+          </p>
+          <label class="row checkbox">
+            <input type="checkbox" id="wakeEnabledCk" />
+            <span>Activer la détection du mot-clé</span>
+          </label>
+          <label class="row">
+            <span>Mot-clé</span>
+            <input id="wakeWordInput" type="text" placeholder="ordi" maxlength="40" />
+          </label>
+          <label class="row">
+            <span>Sensibilité</span>
+            <input id="wakeVadInput" type="range" min="0.010" max="0.080" step="0.005" />
+            <output id="wakeVadOut" class="muted-line tiny">0.025</output>
+          </label>
+          <p id="wakeStatus" class="muted-line tiny"></p>
+        </section>
+
+        <section class="setting-section">
+          <h3>Raccourcis Discord</h3>
+          <p class="hint-line">
+            Les actions <b>déconnexion vocale</b> et <b>partage d'écran</b> n'ont pas
+            de raccourci par défaut dans Discord. Choisis ici une combinaison,
+            puis enregistre exactement la même dans
+            <em>Discord → Paramètres utilisateur → Raccourcis clavier</em>.
+            <br>Format : <code>ctrl+alt+d</code>, <code>shift+f9</code>, <code>ctrl+maj+x</code>…
+          </p>
+          <label class="row">
+            <span>Déconnexion vocale</span>
+            <input id="discordDisconnectKey" type="text" placeholder="ctrl+alt+d" maxlength="30" />
+          </label>
+          <label class="row">
+            <span>Partage d'écran</span>
+            <input id="discordShareKey" type="text" placeholder="ctrl+alt+s" maxlength="30" />
+          </label>
+          <label class="row">
+            <span>Toggle caméra</span>
+            <input id="discordVideoKey" type="text" placeholder="ctrl+alt+v" maxlength="30" />
+          </label>
+        </section>
+
+        <section class="setting-section">
+          <h3>Voix de l'assistant (TTS)</h3>
+          <label class="row">
+            <span>Moteur</span>
+            <select id="ttsEngineSel">
+              <option value="browser">Navigateur (Web Speech API)</option>
+              <option value="piper">Piper local (neural, offline) — nécessite installation</option>
+            </select>
+          </label>
+          <p id="ttsEngineStatus" class="muted-line tiny"></p>
+          <label class="row" id="ttsVoiceRow">
+            <span>Voix</span>
+            <select id="ttsVoiceSel"></select>
+          </label>
+          <p id="ttsHint" class="muted-line tiny">
+            Astuce: les voix « <b>Microsoft … Online (Natural)</b> » (Denise, Henri,
+            Vivienne, Remy…) sont des voix neurales gratuites très réalistes,
+            disponibles dans Edge et Chrome récents. Si tu ne les vois pas,
+            ouvre l'app dans <b>Microsoft Edge</b>.
+          </p>
+          <label class="row">
+            <span>Vitesse</span>
+            <input id="ttsRate" type="range" min="0.6" max="1.6" step="0.05" />
+            <output id="ttsRateOut" class="muted-line tiny">1.05</output>
+          </label>
+          <label class="row">
+            <span>Tonalité</span>
+            <input id="ttsPitch" type="range" min="0.6" max="1.6" step="0.05" />
+            <output id="ttsPitchOut" class="muted-line tiny">1.00</output>
+          </label>
+          <div class="row-actions">
+            <button id="ttsTestBtn" type="button" class="ghost">Tester la voix</button>
+          </div>
+        </section>
+
+        <section class="setting-section">
+          <h3>Serveur IA</h3>
+          <p id="aiInfo" class="muted-line">…</p>
+        </section>
+
+        <section class="setting-section">
+          <h3>Applications scannées</h3>
+          <p id="appsInfo" class="muted-line">…</p>
+          <div class="row-actions">
+            <button id="rescanAppsBtn" type="button" class="ghost">Re-scanner les apps</button>
+          </div>
+        </section>
+
+        <section class="setting-section">
+          <h3>Mes commandes</h3>
+          <p class="hint-line">
+            Use <code>{nom}</code> pour capturer un mot variable. Types d'action :
+            <code>app, url, type, keys, combo, volumeUp, volumeDown, mute, playPause, next, prev, lock, screenshot, shell</code>.
+          </p>
+          <div id="commandsList" class="commands"></div>
+          <div class="row-actions">
+            <button id="addCmdBtn" class="ghost">+ Nouvelle</button>
+            <button id="resetCmdBtn" class="ghost">Réinitialiser</button>
+            <button id="saveCmdBtn" class="primary">Enregistrer</button>
+          </div>
+        </section>
+        </div>
+      </div>
+    </div>
+
+    <template id="cmdTemplate">
+      <div class="cmd">
+        <div class="cmd-row">
+          <input class="cmd-name" placeholder="Nom" />
+          <input class="cmd-id" placeholder="id-unique" />
+          <button class="cmd-del danger-mini">×</button>
+        </div>
+        <textarea class="cmd-triggers" placeholder="Une phrase par ligne — ex: ouvre {target}"></textarea>
+        <textarea class="cmd-action" placeholder='Action JSON — ex: { "type": "app", "target": "{target}" }'></textarea>
+        <textarea class="cmd-aliases" placeholder='Alias JSON optionnel — ex: { "target": { "navigateur": "chrome" } }'></textarea>
+      </div>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

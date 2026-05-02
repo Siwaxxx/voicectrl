@@ -1,0 +1,145 @@
+/* Overlay flottant — fond transparent, contenu translucide flouté */
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: #f1f1f6;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+  overflow: hidden;
+}
+.overlay-body {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.overlay-drag {
+  position: absolute; top: 0; left: 0; right: 80px; height: 38px;
+  -webkit-app-region: drag;
+  cursor: grab;
+}
+.overlay-close, .overlay-open {
+  position: absolute; top: 8px;
+  width: 26px; height: 26px;
+  display: flex; align-items: center; justify-content: center;
+  border: none; border-radius: 8px;
+  background: rgba(255,255,255,0.10);
+  color: #f1f1f6;
+  font-size: 16px; line-height: 1;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+  backdrop-filter: blur(6px);
+  transition: background 120ms;
+}
+.overlay-close { right: 10px; }
+.overlay-open  { right: 42px; font-size: 14px; }
+.overlay-close:hover { background: rgba(255, 80, 80, 0.5); }
+.overlay-open:hover  { background: rgba(139, 109, 255, 0.5); }
+
+.overlay-card {
+  width: 100%;
+  border-radius: 22px;
+  padding: 20px 18px 16px;
+  background: rgba(20, 20, 28, 0.55);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.overlay-mic {
+  position: relative;
+  width: 96px; height: 96px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255,255,255,0.10), rgba(255,255,255,0) 60%),
+    linear-gradient(135deg, #1a1a26 0%, #1a1a26 60%, #2a1f48 100%);
+  color: #fff;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 120ms, box-shadow 220ms;
+  box-shadow:
+    0 0 0 1px rgba(139, 109, 255, 0.18),
+    0 8px 22px rgba(0, 0, 0, 0.5);
+  -webkit-app-region: no-drag;
+}
+.overlay-mic:hover { transform: scale(1.04); }
+.overlay-mic .mic-ring,
+.overlay-mic .mic-glow {
+  position: absolute; inset: -8px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.overlay-mic .mic-ring {
+  border: 1px solid rgba(139, 109, 255, 0.35);
+  opacity: 0.6;
+}
+.overlay-mic .mic-glow {
+  background: radial-gradient(circle, rgba(232, 121, 249, 0.25), rgba(232, 121, 249, 0) 60%);
+  opacity: 0;
+  transition: opacity 220ms;
+}
+.overlay-mic.recording .mic-glow { opacity: 1; animation: pulse 1.4s ease-in-out infinite; }
+.overlay-mic.recording {
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 80, 120, 0.25), rgba(255,80,120,0) 60%),
+    linear-gradient(135deg, #2a0f1a, #4d1530);
+  box-shadow:
+    0 0 0 2px rgba(232, 121, 249, 0.5),
+    0 12px 28px rgba(232, 121, 249, 0.35);
+}
+.overlay-mic.processing {
+  animation: spin 1.6s linear infinite;
+  border-color: rgba(139, 109, 255, 0.7);
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.08); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.overlay-hint {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #c8c8d0;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+.overlay-transcript {
+  width: 100%;
+  min-height: 40px;
+  font-size: 12px;
+  color: #f1f1f6;
+  text-align: center;
+  white-space: pre-wrap;
+  word-break: break-word;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.overlay-transcript:empty { display: none; }
+.overlay-error {
+  width: 100%;
+  font-size: 11px;
+  color: #ff8a8a;
+  text-align: center;
+  padding: 4px 6px;
+  border-radius: 8px;
+  background: rgba(248, 113, 113, 0.12);
+}
